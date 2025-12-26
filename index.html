@@ -1,368 +1,291 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Happy Birthday</title>
-<style>
-    body {
-        margin: 0;
-        overflow: hidden;
-        background: black;
-    }
-    canvas {
-        position: absolute;
-        top: 0;
-        left: 0;
-    }
 
-    /* 🎉 Text chính */
-    .text {
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    overflow: hidden;
+    touch-action: none;
+    font-family: 'Arial', sans-serif;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+}
+
+/* 🎉 HAPPY BIRTHDAY */
+.text {
     position: absolute;
-    top: 40%;
+    top: 42%;
     width: 100%;
     text-align: center;
-    font-size: 64px;
-    font-weight: bold;
+    font-size: clamp(36px, 8vw, 72px);
+    font-weight: 900;
     letter-spacing: 4px;
-    color: white;
-    opacity: 0;
-    z-index: 10;
-
-    animation:
-        pop 0.8s ease-out forwards,
-        glow 2s infinite alternate,
-        float 3s ease-in-out infinite;
-}
-
-/* Pop xuất hiện */
-@keyframes pop {
-    from {
-        transform: scale(0.3);
-        opacity: 0;
-    }
-    to {
-        transform: scale(1);
-        opacity: 1;
-    }
-}
-
-/* Phát sáng */
-@keyframes glow {
-    from {
-        text-shadow:
-            0 0 10px pink,
-            0 0 20px hotpink,
-            0 0 30px deeppink;
-    }
-    to {
-        text-shadow:
-            0 0 20px #fff,
-            0 0 40px hotpink,
-            0 0 60px deeppink;
-    }
-}
-
-/* Nhún nhún nhẹ */
-@keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-}
-
-
-    .text.move-up {
-        animation:
-    pop 0.8s ease-out forwards,
-    glow 2s infinite alternate,
-    float 3s ease-in-out infinite,
-    heartbeat 1.2s infinite,
-    shimmer 3s infinite linear,
-    sparkle 1.5s infinite;
-
-    }
-    @keyframes moveUp {
-        from { transform: translateY(0); }
-        to { transform: translateY(-40px); }
-    }
-
-    /* 💌 Text phụ */
-    .sub-text {
-        position: absolute;
-        top: 48%;
-        width: 100%;
-        text-align: center;
-        font-size: 34px;
-        color: #ffb6d5;
-        opacity: 0;
-        animation: flyTextUp 1.2s forwards;
-        text-shadow: 0 0 15px pink;
-        z-index: 10;
-    }
-    @keyframes flyTextUp {
-        from {
-            transform: translateY(80px);
-            opacity: 0;
-        }
-        to {
-            transform: translateY(0);
-            opacity: 1;
-        }
-    }
-
-    /* 🖼 Ảnh vuông bay lên */
-    .square-img {
-        position: absolute;
-        width: 90px;
-        height: 90px;
-        object-fit: cover;
-        opacity: 0;
-        animation: flyUp 6s linear forwards;
-        box-shadow: 0 0 20px rgba(255,120,180,0.7);
-        z-index: 5;
-    }
-    @keyframes flyUp {
-        0% {
-            transform: translateY(100vh) scale(0.8);
-            opacity: 0;
-        }
-        10% { opacity: 1; }
-        100% {
-            transform: translateY(-120vh) scale(1.1);
-            opacity: 0;
-        }
-    }
-    /* 🌈 Gradient động cho chữ */
-.text {
-    background: linear-gradient(90deg, #ff5fa2, #ffd1e8, #ff5fa2);
+    background: linear-gradient(90deg,#ff5fa2,#fff,#ff5fa2);
     background-size: 300% 300%;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    opacity: 0;
+    animation:
+        pop 0.8s ease forwards,
+        glow 2s infinite alternate,
+        float 3s infinite ease-in-out,
+        shimmer 3s infinite linear;
+    z-index: 10;
 }
 
-/* 💓 Tim đập nhẹ */
-@keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    30% { transform: scale(1.08); }
-    60% { transform: scale(0.98); }
+.text.move-up {
+    transform: translateY(-40px);
+    transition: transform 1s ease;
 }
 
-/* ✨ Ánh sáng chạy */
+/* 💌 Text phụ */
+.sub-text {
+    position: absolute;
+    top: 55%;
+    width: 100%;
+    text-align: center;
+    font-size: clamp(18px, 4.5vw, 32px);
+    color: #ffb6d5;
+    opacity: 0;
+    animation: flyUp 1.2s ease forwards;
+    text-shadow: 0 0 15px pink;
+    z-index: 10;
+}
+
+/* 🖼 Ảnh */
+.square-img {
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    animation: flyUpImg 6s linear forwards;
+    box-shadow: 0 0 20px rgba(255,120,180,.7);
+    z-index: 5;
+}
+
+/* ANIMATIONS */
+@keyframes pop {
+    from { transform: scale(0.3); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 15px hotpink; }
+    to { text-shadow: 0 0 40px white; }
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
 @keyframes shimmer {
     0% { background-position: 0% 50%; }
     100% { background-position: 100% 50%; }
 }
 
-/* 💫 Sparkle */
-@keyframes sparkle {
-    0% { text-shadow: 0 0 10px rgba(255,180,220,0.6); }
-    50% { text-shadow: 0 0 30px rgba(255,255,255,1); }
-    100% { text-shadow: 0 0 10px rgba(255,180,220,0.6); }
+@keyframes flyUp {
+    from { transform: translateY(80px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
 }
 
+@keyframes flyUpImg {
+    0% { transform: translateY(110vh); opacity: 0; }
+    15% { opacity: 1; }
+    100% { transform: translateY(-130vh); opacity: 0; }
+}
 </style>
 </head>
+
 <body>
 
 <canvas id="canvas"></canvas>
-<audio id="bgMusic" autoplay loop>
+
+<audio id="music" loop>
     <source src="sound-effect-happy-birthday-music-box-333245.mp3" type="audio/mpeg">
 </audio>
 
-
 <script>
+/* ⚙️ CANVAS */
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d");
-canvas.width = innerWidth;
-canvas.height = innerHeight;
+resize();
+window.addEventListener("resize", resize);
 
-let particles = [];
-let phase = "gather";
-let startTime = Date.now();
-let mainText;
+function resize() {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+}
 
-/* ❤️ kiểm tra điểm trong tim */
-function inHeart(x, y) {
+/* 💖 HEART FORMULA */
+function inHeart(x,y){
     const a = x*x + y*y - 1;
     return a*a*a - x*x*y*y*y <= 0;
 }
 
-/* ✨ Particle */
+/* ✨ PARTICLE */
 class Particle {
-    constructor(x, y) {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.tx = x;
-        this.ty = y;
-        this.size = Math.random() * 2 + 1.5;
-        this.alpha = Math.random() * 0.6 + 0.4;
+    constructor(tx,ty){
+        this.ox = tx;                 // ⭐ thêm
+        this.oy = ty;                 // ⭐ thêm
+        this.x = Math.random()*canvas.width;
+        this.y = Math.random()*canvas.height;
+        this.tx = tx;
+        this.ty = ty;
         this.vx = 0;
         this.vy = 0;
+        this.size = Math.random()*2 + 1;
+        this.alpha = Math.random()*0.6 + 0.4;
     }
-    update() {
-        if (phase === "gather" || phase === "beat") {
-            this.vx += (this.tx - this.x) * 0.02;
-            this.vy += (this.ty - this.y) * 0.02;
-            this.vx *= 0.8;
-            this.vy *= 0.8;
-            this.x += this.vx;
-            this.y += this.vy;
-        } else if (phase === "explode") {
-            this.x += this.vx;
-            this.y += this.vy;
-            this.vy += 0.05;
-        }
+    update(){
+        this.vx += (this.tx - this.x)*0.015;
+        this.vy += (this.ty - this.y)*0.015;
+        this.vx *= 0.85;
+        this.vy *= 0.85;
+        this.x += this.vx;
+        this.y += this.vy;
     }
-    draw() {
+    explode(){
+        const a = Math.random()*Math.PI*2;
+        const s = Math.random()*8 + 3;
+        this.vx = Math.cos(a)*s;
+        this.vy = Math.sin(a)*s;
+    }
+    draw(){
         ctx.beginPath();
         ctx.fillStyle = `rgba(255,90,150,${this.alpha})`;
-        ctx.shadowColor = "rgba(255,60,140,1)";
+        ctx.shadowColor = "hotpink";
         ctx.shadowBlur = 12;
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+        ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
         ctx.fill();
     }
 }
 
-/* 💖 Tạo tim FULL KÍN */
-function createHeart() {
-    const cx = canvas.width / 2;
-    const cy = canvas.height / 2;
-    const scale = 14;
+let particles = [];
+let phase = "beat";     // giữ nguyên
+let start = Date.now();
+
+/* 💗 CREATE FULL HEART */
+function createHeart(){
+    const cx = canvas.width/2;
+    const cy = canvas.height/2;
+    const scale = canvas.width < 600 ? 11 : 14;
+    const max = canvas.width < 600 ? 900 : 1400;
 
     let count = 0;
-    while (count < 1500) {
-        let x = Math.random() * 2 - 1;
-        let y = Math.random() * 2 - 1;
-
-        if (inHeart(x * 1.2, y * 1.2)) {
-            particles.push(
-                new Particle(
-                    cx + x * scale * 16,
-                    cy - y * scale * 16
-                )
-            );
+    while(count < max){
+        let x = Math.random()*2 - 1;
+        let y = Math.random()*2 - 1;
+        if(inHeart(x*1.2,y*1.2)){
+            particles.push(new Particle(
+                cx + x*scale*16,
+                cy - y*scale*16
+            ));
             count++;
         }
     }
 }
 createHeart();
 
-/* 💥 Nổ */
-function explode() {
-    particles.forEach(p => {
-        const a = Math.random() * Math.PI * 2;
-        const s = Math.random() * 10 + 3;
-        p.vx = Math.cos(a) * s;
-        p.vy = Math.sin(a) * s;
-    });
+/* 🎆 FIREWORKS */
+function fireworks(){
+    for(let i=0;i<30;i++){
+        ctx.fillStyle = `hsl(${Math.random()*360},100%,60%)`;
+        ctx.beginPath();
+        ctx.arc(Math.random()*canvas.width,Math.random()*canvas.height/2,2,0,Math.PI*2);
+        ctx.fill();
+    }
 }
 
-/* 🎉 Text chính */
-function showText() {
-    mainText = document.createElement("div");
-    mainText.className = "text";
-    mainText.innerText = "HAPPY BIRTHDAY";
-    document.body.appendChild(mainText);
+/* 🎉 TEXT */
+function showText(){
+    const t = document.createElement("div");
+    t.className = "text";
+    t.innerText = "HAPPY BIRTHDAY";
+    document.body.appendChild(t);
+    return t;
 }
 
-/* 💌 Text phụ */
-function showSubText() {
-    if (mainText) mainText.classList.add("move-up");
-
-    const sub = document.createElement("div");
-    sub.className = "sub-text";
-    sub.innerText = "Chúc dì 4 tuổi mới luôn vui vẻ, hạnh phúc và toả sáng";
-    document.body.appendChild(sub);
+function showSubText(main){
+    main.classList.add("move-up");
+    const s = document.createElement("div");
+    s.className = "sub-text";
+    s.innerText = "Chúc dì tuổi mới luôn vui vẻ, trẻ mãi và hạnh phúc ngập tràn 🎉";
+    document.body.appendChild(s);
 }
 
-/* 🖼 Ảnh bay lên */
-function spawnImages() {
-    const images = [
+/* 🖼 IMAGES */
+function spawnImages(){
+    const imgs = [
         "35bde935ed0662583b17.jpg",
         "56c75ae45fd7d08989c6.jpg",
         "d9cabc5cb86f37316e7e.jpg",
         "efc3d348d77b5825016a.jpg"
     ];
-
-    for (let i = 0; i < 25; i++) {
-        const img = document.createElement("img");
-        img.src = images[i % images.length];
-        img.className = "square-img";
-        img.style.left = Math.random() * 90 + "vw";
-        img.style.animationDelay = Math.random() * 3 + "s";
-        document.body.appendChild(img);
+    for(let i=0;i<20;i++){
+        const im = document.createElement("img");
+        im.src = imgs[i%imgs.length];
+        im.className = "square-img";
+        im.style.left = Math.random()*90 + "vw";
+        im.style.animationDelay = Math.random()*2 + "s";
+        document.body.appendChild(im);
     }
 }
 
-/* 🎆 Pháo hoa */
-function fireworks() {
-    for (let i = 0; i < 40; i++) {
-        ctx.fillStyle = `hsl(${Math.random()*360},100%,50%)`;
-        ctx.beginPath();
-        ctx.arc(
-            Math.random()*canvas.width,
-            Math.random()*canvas.height/2,
-            2, 0, Math.PI*2
-        );
-        ctx.fill();
-    }
-}
+/* ▶️ MUSIC */
+document.body.addEventListener("touchstart",()=>{
+    document.getElementById("music").play();
+},{once:true});
 
-/* 🔁 Animate */
-function animate() {
+/* 🔁 LOOP */
+let mainText;
+function animate(){
     ctx.clearRect(0,0,canvas.width,canvas.height);
-    const elapsed = Date.now() - startTime;
+    const t = Date.now() - start;
 
-    if (elapsed > 3000 && phase === "gather") phase = "beat";
+    //if(t > 3000 && phase==="gather") phase="beat";
 
-    if (elapsed > 6000 && phase === "beat") {
-        phase = "explode";
-        explode();
-        showText();
+    let pulse = 1;
+    if(phase === "beat"){
+        pulse = 1 + Math.sin(t * 0.008) * 0.12;   // ⭐ nhịp tim
+    }
+
+    if(t > 3000 && phase==="beat"){
+        phase="explode";
+        particles.forEach(p=>p.explode());
+        mainText = showText();
         spawnImages();
-        textParticles();
-
-
-        setTimeout(showSubText, 7000); // đợi ảnh bay xong
+        setTimeout(()=>showSubText(mainText),6000);
     }
 
-    if (elapsed > 6500) fireworks();
+    if(t > 6500) fireworks();
 
-    if (phase === "beat") {
-        const pulse = 1 + Math.sin(elapsed * 0.012) * 0.12;
-        particles.forEach(p => {
-            p.tx = canvas.width/2 + (p.tx - canvas.width/2) * pulse;
-            p.ty = canvas.height/2 + (p.ty - canvas.height/2) * pulse;
-        });
-    }
-
-    particles.forEach(p => {
-        p.update();
+    particles.forEach(p=>{
+        if(phase === "beat"){
+            p.x = canvas.width/2 + (p.ox - canvas.width/2) * pulse;
+            p.y = canvas.height/2 + (p.oy - canvas.height/2) * pulse;
+        }
+        else if(phase === "explode"){
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.05;
+        }
         p.draw();
     });
 
     requestAnimationFrame(animate);
 }
 animate();
-function textParticles() {
-    const text = "HAPPY BIRTHDAY";
-    ctx.font = "bold 90px Arial";
-    ctx.fillStyle = "white";
-    ctx.textAlign = "center";
-    ctx.fillText(text, canvas.width/2, canvas.height/2);
-
-    const imgData = ctx.getImageData(0,0,canvas.width,canvas.height).data;
-
-    for (let y = 0; y < canvas.height; y += 6) {
-        for (let x = 0; x < canvas.width; x += 6) {
-            const i = (y * canvas.width + x) * 4;
-            if (imgData[i + 3] > 150) {
-                particles.push(new Particle(x, y));
-            }
-        }
-    }
-
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-}
-
 </script>
 
 </body>

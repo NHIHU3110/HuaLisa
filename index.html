@@ -70,7 +70,14 @@
 
 
     .text.move-up {
-        animation: moveUp 1s forwards;
+        animation:
+    pop 0.8s ease-out forwards,
+    glow 2s infinite alternate,
+    float 3s ease-in-out infinite,
+    heartbeat 1.2s infinite,
+    shimmer 3s infinite linear,
+    sparkle 1.5s infinite;
+
     }
     @keyframes moveUp {
         from { transform: translateY(0); }
@@ -123,11 +130,43 @@
             opacity: 0;
         }
     }
+    /* 🌈 Gradient động cho chữ */
+.text {
+    background: linear-gradient(90deg, #ff5fa2, #ffd1e8, #ff5fa2);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* 💓 Tim đập nhẹ */
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    30% { transform: scale(1.08); }
+    60% { transform: scale(0.98); }
+}
+
+/* ✨ Ánh sáng chạy */
+@keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+/* 💫 Sparkle */
+@keyframes sparkle {
+    0% { text-shadow: 0 0 10px rgba(255,180,220,0.6); }
+    50% { text-shadow: 0 0 30px rgba(255,255,255,1); }
+    100% { text-shadow: 0 0 10px rgba(255,180,220,0.6); }
+}
+
 </style>
 </head>
 <body>
 
 <canvas id="canvas"></canvas>
+<audio id="bgMusic" autoplay loop>
+    <source src="sound-effect-happy-birthday-music-box-333245.mp3" type="audio/mpeg">
+</audio>
+
 
 <script>
 const canvas = document.getElementById("canvas");
@@ -279,6 +318,8 @@ function animate() {
         explode();
         showText();
         spawnImages();
+        textParticles();
+
 
         setTimeout(showSubText, 7000); // đợi ảnh bay xong
     }
@@ -301,6 +342,27 @@ function animate() {
     requestAnimationFrame(animate);
 }
 animate();
+function textParticles() {
+    const text = "HAPPY BIRTHDAY";
+    ctx.font = "bold 90px Arial";
+    ctx.fillStyle = "white";
+    ctx.textAlign = "center";
+    ctx.fillText(text, canvas.width/2, canvas.height/2);
+
+    const imgData = ctx.getImageData(0,0,canvas.width,canvas.height).data;
+
+    for (let y = 0; y < canvas.height; y += 6) {
+        for (let x = 0; x < canvas.width; x += 6) {
+            const i = (y * canvas.width + x) * 4;
+            if (imgData[i + 3] > 150) {
+                particles.push(new Particle(x, y));
+            }
+        }
+    }
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+}
+
 </script>
 
 </body>
